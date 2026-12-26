@@ -7,7 +7,7 @@
       {%- if cover -%}
         <img src="{{ SITEURL }}/{{ cover }}" alt="" decoding="async"{% if featured %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
       {%- else -%}
-        <span class="image-placeholder" aria-hidden="true">Field notes.</span>
+        <span class="image-placeholder image-placeholder--title" aria-hidden="true">{{ article.title|striptags }}</span>
       {%- endif -%}
       <span class="media-corner media-corner--top" aria-hidden="true"></span>
       <span class="media-corner media-corner--bottom" aria-hidden="true"></span>

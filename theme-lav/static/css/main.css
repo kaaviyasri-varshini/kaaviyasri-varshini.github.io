@@ -1162,8 +1162,23 @@ body {
   display: grid;
   height: 100%;
   place-items: center;
+  padding: 2rem;
   color: var(--accent);
   font: italic 34px var(--display-font);
+}
+
+.image-placeholder--title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.25rem, 2.2vw, 2rem);
+  line-height: 1.25;
+  text-align: center;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .story-body {
