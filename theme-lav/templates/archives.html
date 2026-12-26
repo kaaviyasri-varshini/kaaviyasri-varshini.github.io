@@ -6,7 +6,9 @@
     <div><p class="eyebrow">Everything written</p><h1>Archives</h1></div>
     <span class="archive-count">{{ dates|length }} entries</span>
   </div>
-  <p><a href="{{ SITEURL }}/archives-advanced.html">View post with better visual</a></p>
+  <div class="archive-view-toggle">
+    <a href="{{ SITEURL }}/archives-advanced.html" class="view-toggle-button">View post with better visual</a>
+  </div>
   <div class="post-content">
     {% for year, year_articles in dates|groupby('date.year')|reverse %}
     <h2>{{ year }}</h2>
@@ -36,6 +38,28 @@
   </div>
 </section>
 <style>
+  .archive-view-toggle {
+    margin-bottom: 32px;
+  }
+  .view-toggle-button, .view-toggle-button:visited {
+    display: inline-block;
+    padding: 10px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  .view-toggle-button:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--page);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(183, 148, 246, 0.3);
+  }
   table.archive-table {
     width: 100%;
     border-collapse: separate;
