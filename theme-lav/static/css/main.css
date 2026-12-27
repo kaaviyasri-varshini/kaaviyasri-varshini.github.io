@@ -1171,6 +1171,7 @@ body {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
+  line-clamp: 4;
   overflow: hidden;
   align-items: center;
   justify-content: center;
@@ -1223,6 +1224,7 @@ body {
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   margin: 0 0 28px;
   color: var(--muted);
   font-size: 14px;
@@ -1922,8 +1924,8 @@ body {
 .story-grid .story-card:nth-child(3n+2) .story-media { aspect-ratio: 4/5; }
 .story-grid .story-card:nth-child(4n+3) .story-media { aspect-ratio: 16/10; }
 .story-grid .story-card:nth-child(5n+1) .story-media { aspect-ratio: 1/1; }
-.story-grid .story-card:nth-child(3n+1) .story-summary { -webkit-line-clamp: 5; }
-.story-grid .story-card:nth-child(3n+2) .story-summary { -webkit-line-clamp: 2; }
+.story-grid .story-card:nth-child(3n+1) .story-summary { -webkit-line-clamp: 5; line-clamp: 5; }
+.story-grid .story-card:nth-child(3n+2) .story-summary { -webkit-line-clamp: 2; line-clamp: 2; }
 @media screen and (max-width: 1000px) {
   .story-grid { column-count: 2; }
 }
