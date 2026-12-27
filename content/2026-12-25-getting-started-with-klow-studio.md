@@ -5,8 +5,6 @@ Tags: klow-studio, low-code, automation, workflows, ai
 Slug: getting-started-with-klow-studio
 Cover: images/klow-studio-cover.png
 
-![alt text](image-1.png)
-
 Think of the small chores that repeat every week: replying to enquiries, sending reminders, collecting numbers for a report. Each is easy to do once and tiring to do forever. Klow Studio is a low-code tool that turns such chores into workflows. You connect blocks on a canvas, and each block does one job.
 
 ## The Ideas to Know
