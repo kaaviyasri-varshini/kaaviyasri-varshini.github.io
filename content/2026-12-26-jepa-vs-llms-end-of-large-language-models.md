@@ -1,5 +1,5 @@
 Title: JEPA vs LLMs: Is This the End of Large Language Models?
-Date: 2026-12-27
+Date: 2026-12-26
 Category: Artificial Intelligence
 Tags: JEPA, LLM, World Models, Robotics, Yann LeCun
 Slug: jepa-vs-llms-end-of-large-language-models
