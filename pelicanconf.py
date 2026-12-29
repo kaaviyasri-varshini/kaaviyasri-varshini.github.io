@@ -110,5 +110,8 @@ SOCIAL = (
 
 DEFAULT_PAGINATION = 10
 
+# Article ordering - newest first
+ARTICLE_ORDER_BY = 'reversed-date'
+
 # Uncomment following line if you want document-relative URLs when developing
 # RELATIVE_URLS = True 2

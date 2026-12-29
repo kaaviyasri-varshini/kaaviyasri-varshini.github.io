@@ -3,8 +3,7 @@ Date: 2026-09-20
 Category: AI Explained
 Tags: LLM, Hallucination, AI Reliability, Prompting, Fact-Checking
 Slug: why-ai-chatbots-make-things-up
-Featured_Image: /images/why-ai-chatbots-make-things-up.png
-Cover: /images/why-ai-chatbots-make-things-up.png
+Cover: images/why-ai-chatbots-make-things-up.png
 
 You ask a chatbot for a book recommendation. It gives you a title, an author, even a publication year. The book doesn't exist.
 
