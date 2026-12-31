@@ -8,6 +8,8 @@ Cover: /images/azure-vcpu-quota-per-region.png
 
 I had three D-series VMs running in **Central US** on *Azure subscription 1*. When I tried to create a fourth VM of the same kind in the same region, Azure refused. I switched to another region, tried again, and it worked right away. This post explains what happened, how to confirm it with one CLI command, and why Azure ties these limits to regions at all.
 
+![Why My 4th Azure VM Failed](/images/azure-vcpu-quota-per-region.png)
+
 ## What Happened
 
 **The Symptom** — Three D-series VMs were already running in Central US. Creating a fourth one in the same region failed.

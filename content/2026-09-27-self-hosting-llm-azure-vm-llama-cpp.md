@@ -8,6 +8,8 @@ Cover: /images/self-hosting-llm-azure-vm-llama-cpp.png
 
 You don't need a GPU or a paid API to put a language model behind your app. With llama.cpp, a regular Azure VM can run a quantized open model and serve it through an OpenAI-compatible endpoint. This post covers how the setup fits together, what decides whether it's fast enough, and how to test your app after deployment without running the model on your own laptop.
 
+![Running Your Own LLM on an Azure VM with llama.cpp](/images/self-hosting-llm-azure-vm-llama-cpp.png)
+
 ## The Big Picture
 
 **llama.cpp** — A C/C++ engine that runs LLMs efficiently on ordinary CPUs. It loads models in the GGUF format and uses quantization to shrink them enough to fit in normal VM memory. Because it doesn't depend on CUDA, it runs on almost any Linux box, including a standard Azure VM.

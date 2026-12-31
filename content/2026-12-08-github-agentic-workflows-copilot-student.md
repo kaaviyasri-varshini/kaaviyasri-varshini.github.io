@@ -9,6 +9,8 @@ Cover: /images/github-agentic-workflows-copilot-student.png
 
 I was asked to learn about "Copilot workflows" and build a proof of concept. I started with zero knowledge. The setup worked, but the AI step never did.
 
+![I Tried GitHub Agentic Workflows on Copilot Student](/images/github-agentic-workflows-copilot-student.png)
+
 ## What is a GitHub Agentic Workflow?
 
 It is an AI agent running inside GitHub Actions. You describe a goal mostly in plain English, and the agent works out the steps.

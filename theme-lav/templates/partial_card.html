@@ -5,7 +5,11 @@
   <a class="story-link" href="{{ SITEURL }}/{{ article.url }}" aria-labelledby="{{ article.slug }}-title">
     <div class="story-media{% if not cover %} story-media--empty{% endif %}">
       {%- if cover -%}
-        <img src="{{ SITEURL }}/{{ cover }}" alt="" decoding="async"{% if featured %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+        {%- if cover.startswith('/') -%}
+          <img src="{{ SITEURL }}{{ cover }}" alt="" decoding="async"{% if featured %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+        {%- else -%}
+          <img src="{{ SITEURL }}/{{ cover }}" alt="" decoding="async"{% if featured %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+        {%- endif -%}
       {%- else -%}
         <span class="image-placeholder image-placeholder--title" aria-hidden="true">{{ article.title|striptags }}</span>
       {%- endif -%}
