@@ -43,6 +43,13 @@
       <div>
         <a class="footer-name" href="{{ SITEURL }}/">{{ SITENAME }}</a>
         <p>{{ SITE_DESCRIPTION }}</p>
+        <div class="footer-social">
+          {% for name, url in SOCIAL %}
+          <a href="{{ url }}" class="social-link" target="_blank" rel="noopener" aria-label="{{ name }}">
+            <span class="social-text">{{ name|title }}</span>
+          </a>
+          {% endfor %}
+        </div>
       </div>
       <div class="footer-links">
         {% for p in pages %}<a href="{{ SITEURL }}/{{ p.url }}">{{ p.title }}</a>{% endfor %}

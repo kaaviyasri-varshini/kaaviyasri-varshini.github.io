@@ -3,6 +3,9 @@ Date: 2026-06-29
 Category: AI Agents
 Tags: AI-agents, debugging, tracing, OpenTelemetry, observability, LangGraph, evaluation, ai-engineering
 Slug: why-your-ai-agent-lies-to-you
+Cover: images/ai-agent-hallucination.png
+
+![AI Agent Hallucination](/images/ai-agent-hallucination.png)
 
 ## Have You Ever Asked a Friend "Why Did You Do That?" and Gotten a Shrug?
 

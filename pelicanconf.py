@@ -8,8 +8,11 @@ TIMEZONE = 'Asia/Kolkata'
 DEFAULT_LANG = 'en'
 THEME = 'theme-lav'
 
+# Enable neighbors (prev/next articles)
+NEWEST_FIRST_ARCHIVES = False
+
 # theme-james settings (ignored by the default theme)
-SITE_TAGLINE = 'GenAI, LLMs, SpaceTech, FinTech & Python notes'
+SITE_TAGLINE = 'GenAI, LLMs & Python notes'
 SITE_DESCRIPTION = 'Notes on GenAI, LLMs, machine learning, Python, and tech education.'
 BRAND_MARK = 'K'
 if THEME in ('theme-james', 'theme-jumanji', 'theme-lav'):

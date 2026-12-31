@@ -3,6 +3,9 @@ Date: 2026-07-13
 Category: Developer Tools
 Tags: graph database, databases, data, explainer, backend
 Slug: why-facebook-doesnt-use-a-spreadsheet
+Cover: images/facebook-graph-database.png
+
+![Facebook Graph Database vs Spreadsheet](/images/facebook-graph-database.png)
 
 ## Have You Ever Wondered How Instagram Always Knows?
 

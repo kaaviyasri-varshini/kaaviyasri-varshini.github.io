@@ -3,6 +3,9 @@ Date: 2026-08-13
 Category: Developer Tools
 Tags: git, ssh, github, debugging, developer-tools, troubleshooting
 Slug: debugging-permission-denied-publickey-git-ssh
+Cover: images/git-ssh-permission-denied.png
+
+![Git SSH Permission Denied Debugging](/images/git-ssh-permission-denied.png)
 
 ## If You've Ever Run `git push` and Been Greeted With This...
 

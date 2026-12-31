@@ -3,6 +3,9 @@ Date: 2026-08-13
 Category: Developer Tools
 Tags: networkx, python, graphs, networks, algorithms, data-science, developer-tools
 Slug: everything-is-a-network-networkx-beginners-guide
+Cover: images/network-graph-visualization.png
+
+![Network Graph Visualization](/images/network-graph-visualization.png)
 
 ## Ever Wondered How Instagram Knows Who You "Might Know"?
 
