@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% from "partial_card.html" import card %}
+{% block layout %}home{% endblock %}
+{% block content %}
+<div class="magazine-home">
+  {% if output_file == 'index.html' %}
+  <section class="magazine-intro" aria-labelledby="notebook-title">
+    <div class="intro-copy">
+      <p class="eyebrow"><span class="status-mark" aria-hidden="true"></span> {{ SITE_TAGLINE }}</p>
+      <h1 id="notebook-title">{{ SITENAME }}</h1>
+      <p class="intro-description">{{ SITE_DESCRIPTION }}</p>
+      <a class="intro-link" href="#writing">Explore the writing <span aria-hidden="true">↘</span></a>
+    </div>
+    <div class="notebook-index">
+      <span class="index-label">In the notebook</span>
+      <span class="index-count">{% if articles|length < 10 %}0{% endif %}{{ articles|length }}</span>
+      <span class="index-label">Published notes</span>
+    </div>
+  </section>
+  {% endif %}
+
+  {% set is_home = output_file == 'index.html' %}
+  {% if is_home %}
+    {# Define the top 3 featured post slugs #}
+    {% set featured_slugs = ['self-hosting-llm-azure-vm-llama-cpp', 'azure-vcpu-quota-per-region', 'github-agentic-workflows-copilot-student'] %}
+    {% set featured_articles = [] %}
+    {% for slug in featured_slugs %}
+      {% for a in articles if a.slug == slug %}
+        {% set _ = featured_articles.append(a) %}
+      {% endfor %}
+    {% endfor %}
+    {% set rest = articles|reject('in', featured_articles)|list %}
+  {% else %}
+    {% set featured_articles = [] %}
+    {% set rest = articles %}
+  {% endif %}
+  
+  {% if articles %}
+  {% if is_home and featured_articles|length > 0 %}
+  <section class="start-here-section" id="writing" aria-labelledby="start-here-heading">
+    <div class="section-bar">
+      <h2 class="section-label" id="start-here-heading">Start Here</h2>
+      <span class="section-rule" aria-hidden="true"></span>
+      <span class="section-number">01</span>
+    </div>
+    <div class="story-grid">
+      {% for article in featured_articles %}{{ card(article) }}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  
+  {% if rest|length > 0 %}
+  <section class="archive-section"{% if not (is_home and featured_articles) %} id="writing"{% endif %} aria-labelledby="recent-heading">
+    <div class="archive-heading">
+      <div><p class="eyebrow">Ideas, tools &amp; observations</p><h2 id="recent-heading">{% if is_home %}Latest Posts{% else %}From Collection{% endif %}</h2></div>
+      <span class="archive-count" id="visible-count">{{ [15, rest|length]|min }} of {{ rest|length }} {% if rest|length == 1 %}entry{% else %}entries{% endif %}</span>
+    </div>
+    <div class="story-grid" id="article-grid">
+      {% for article in rest %}
+      <div class="article-item" data-index="{{ loop.index0 }}" {% if loop.index0 >= 15 %}style="display: none;"{% endif %}>
+        {{ card(article) }}
+      </div>
+      {% endfor %}
+    </div>
+    {% if is_home and rest|length > 15 %}
+    <div class="load-more-section">
+      <button id="load-more-btn" class="load-more-btn">Load More <span aria-hidden="true">→</span></button>
+      <p class="load-more-info" id="load-more-info"></p>
+    </div>
+    {% endif %}
+  </section>
+  {% endif %}
+  {% else %}
+  <p class="empty-notebook" id="writing">The first note is on its way.</p>
+  {% endif %}
+</div>
+
+{% if is_home and rest|length > 15 %}
+<script>
+(() => {
+  const items = [...document.querySelectorAll('.article-item')];
+  const btn = document.getElementById('load-more-btn');
+  const info = document.getElementById('load-more-info');
+  const count = document.getElementById('visible-count');
+  const total = items.length;
+  const perPage = 15;
+  let visible = perPage;
+
+  const updateDisplay = () => {
+    items.forEach((item, i) => {
+      item.style.display = i < visible ? '' : 'none';
+    });
+    count.textContent = `${visible} of ${total} ${total === 1 ? 'entry' : 'entries'}`;
+    
+    if (visible >= total) {
+      btn.style.display = 'none';
+      info.textContent = "You've reached the end!";
+    } else {
+      const remaining = total - visible;
+      info.textContent = `${remaining} more ${remaining === 1 ? 'article' : 'articles'} to load`;
+    }
+  };
+
+  btn.addEventListener('click', () => {
+    visible = Math.min(visible + perPage, total);
+    updateDisplay();
+    
+    // Smooth scroll to the first newly visible item
+    const firstNew = items[visible - perPage];
+    if (firstNew) {
+      setTimeout(() => {
+        firstNew.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 100);
+    }
+  });
+
+  updateDisplay();
+})();
+</script>
+{% endif %}
+{% endblock %}

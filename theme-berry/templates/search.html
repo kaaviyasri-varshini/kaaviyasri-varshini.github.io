@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% from "partial_card.html" import card %}
+{% block title %}Search &ndash; {{ SITENAME }}{% endblock %}
+{% block content %}
+<section class="search-page" aria-labelledby="search-heading">
+  <div class="search-header">
+    <h1 id="search-heading">Search</h1>
+    <p class="search-description">Find articles by keyword or category</p>
+  </div>
+  
+  <form class="search-form-prominent" role="search" action="{{ SITEURL }}/search.html">
+    <label class="visually-hidden" for="search-input">Search articles</label>
+    <input id="search-input" name="q" type="search" autocomplete="off" placeholder="Search for topics, tools, or concepts..." autofocus>
+    <span class="search-icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM18.5 18.5l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+  </form>
+  
+  <div class="tag-filter" role="group" aria-label="Filter by category">
+    <span class="filter-label">Filter by category:</span>
+    {% for category, cat_articles in categories|sort(attribute='0.name') %}
+    <button type="button" class="topic-tag" data-tag="{{ category.name|e }}" aria-pressed="false">{{ category }} <span>{{ cat_articles|length }}</span></button>
+    {% endfor %}
+  </div>
+  
+  <div class="search-results-info">
+    <span class="archive-count" id="search-count" aria-live="polite">{{ articles|length }} entries</span>
+  </div>
+  
+  <div class="story-grid" id="search-results">
+    {% for article in articles %}
+    {% set haystack = article.title ~ ' ' ~ article.summary|striptags ~ ' ' ~ (article.tags|join(' ') if article.tags else '') ~ ' ' ~ article.content|striptags %}
+    <div class="search-item" data-tags="{{ article.category.name|e }}" data-search="{{ haystack|lower|replace('\n', ' ')|e }}">
+      {{ card(article) }}
+    </div>
+    {% endfor %}
+  </div>
+  <p class="empty-notebook" id="search-empty" hidden>No entries match those keywords.</p>
+</section>
+<script>
+(() => {
+  const input = document.getElementById('search-input');
+  const items = [...document.querySelectorAll('.search-item')];
+  const count = document.getElementById('search-count');
+  const empty = document.getElementById('search-empty');
+  const buttons = [...document.querySelectorAll('.tag-filter button')];
+  const params = new URLSearchParams(location.search);
+  let tag = params.get('tag') ?? '';
+  const run = () => {
+    // Every word must start a word somewhere in the title, summary, tags or body.
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const res = words.map((w) => new RegExp(`(^|[^\\p{L}\\p{N}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u'));
+    let shown = 0;
+    for (const item of items) {
+      const hit = (!tag || item.dataset.tags === tag) && res.every((re) => re.test(item.dataset.search));
+      item.hidden = !hit;
+      if (hit) shown++;
+    }
+    count.textContent = `${shown} ${shown === 1 ? 'entry' : 'entries'}`;
+    empty.hidden = shown > 0;
+    const url = new URL(location.href);
+    words.length ? url.searchParams.set('q', input.value.trim()) : url.searchParams.delete('q');
+    tag ? url.searchParams.set('tag', tag) : url.searchParams.delete('tag');
+    history.replaceState(null, '', url);
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.tag === tag));
+  };
+  for (const b of buttons) b.addEventListener('click', () => { tag = tag === b.dataset.tag ? '' : b.dataset.tag; run(); });
+  input.value = params.get('q') ?? '';
+  input.addEventListener('input', run);
+  input.form.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+  run();
+})();
+</script>
+{% endblock %}
